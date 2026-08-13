@@ -11,24 +11,99 @@
 }
 
 .sidebar {
+  position: fixed;
+
+  top: 62px;
+  left: 0;
+  bottom: 0;
+
+  width: 68px;
+  min-width: 68px;
+  max-width: 68px;
+
+  flex-shrink: 0;
+
+  background-color: #ffffff;
+
+  border-right: 1px solid #e2e8f0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  z-index: 1020;
+
+  transition: width 0.25s ease;
+
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.04);
+}
+
+.sidebar:hover {
   width: 250px;
   min-width: 250px;
   max-width: 250px;
-  flex-shrink: 0;
-  transition: all 0.25s ease;
-  z-index: 1020;
+}
+
+.sidebar-container {
+  width: 250px;
 }
 
 .sidebar-title {
   letter-spacing: 0.08em;
   font-size: 0.72rem;
   font-weight: 700;
+
+  opacity: 0;
+  visibility: hidden;
+
+  white-space: nowrap;
+
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
+}
+
+.sidebar:hover .sidebar-title {
+  opacity: 1;
+  visibility: visible;
 }
 
 .sidebar .nav-link {
+  width: 226px;
+
   color: #475569;
-  transition: all 0.2s ease-in-out;
+
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+
   border: 1px solid transparent;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+}
+
+.sidebar .nav-link i {
+  min-width: 24px;
+
+  text-align: center;
+
+  flex-shrink: 0;
+}
+
+.sidebar .nav-link span {
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
+}
+
+.sidebar:hover .nav-link span {
+  opacity: 1;
+  visibility: visible;
 }
 
 .sidebar .nav-link:hover {
@@ -48,10 +123,30 @@
   color: #2563eb;
 }
 
+.sidebar-footer {
+  width: 226px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  white-space: nowrap;
+
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
+}
+
+.sidebar:hover .sidebar-footer {
+  opacity: 1;
+  visibility: visible;
+}
+
+
 .main-content {
   background-color: #f4f6f9;
   min-width: 0;
   width: 100%;
+  margin-left: 68px;
 }
 
 .brand-badge {
@@ -64,11 +159,25 @@
 .fs-8 { font-size: 0.5rem; }
 
 @media (max-width: 991.98px) {
+
   .sidebar {
-    width: 100%;
-    min-width: 100%;
-    max-width: 100%;
-    border-right: none !important;
-    border-bottom: 1px solid #e2e8f0;
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+
+    overflow: hidden;
+
+    transition: width 0.25s ease;
   }
+
+  .sidebar:hover {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
 }
