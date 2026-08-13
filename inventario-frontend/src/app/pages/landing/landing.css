@@ -1,0 +1,72 @@
+.landing-page {
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero {
+  background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.06) 0%, rgba(255, 255, 255, 0) 60%),
+              linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.hero-visual-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-visual-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.08) !important;
+}
+
+.hero-icon-wrapper {
+  width: 80px;
+  height: 80px;
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.hover-top {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hover-top:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.08) !important;
+}
+
+.bg-purple-subtle { background-color: #f3e8ff; }
+.text-purple { color: #9333ea; }
+
+.bg-teal-subtle { background-color: #ccfbf1; }
+.text-teal { color: #0d9488; }
+
+.process-step-badge {
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+}
+
+.process-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.process-card:hover {
+  transform: translateY(-3px);
+  border-color: #3b82f6 !important;
+}
+
+.max-w-700 { max-width: 700px; }
+.max-w-800 { max-width: 800px; }
+.tracking-wider { letter-spacing: 0.08em; }
+.fw-extrabold { font-weight: 800; }
+.py-6 { padding-top: 5rem; padding-bottom: 5rem; }

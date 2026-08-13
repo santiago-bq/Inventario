@@ -1,0 +1,154 @@
+<div class="container-fluid p-0">
+
+  <!-- ENCABEZADO DE EXPORTAR -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+      <h1 class="h3 mb-1 text-primary fw-bold d-flex align-items-center">
+        <i class="bi bi-file-earmark-excel me-2 fs-2 text-success"></i>
+        Exportar Inventario
+      </h1>
+      <p class="text-muted mb-0 small">
+        Genera y descarga reportes detallados en formato Microsoft Excel (.xlsx) filtrados por categoría.
+      </p>
+    </div>
+
+    <div>
+      <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6">
+        <i class="bi bi-filetype-xlsx me-1"></i> Formato Excel XLSX
+      </span>
+    </div>
+  </div>
+
+  <!-- TARJETA PRINCIPAL DE CONFIGURACIÓN -->
+  <div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4">
+    <div class="card-header bg-white py-3 border-bottom d-flex align-items-center">
+      <div class="p-2 bg-success-subtle text-success rounded-circle me-3">
+        <i class="bi bi-sliders fs-5"></i>
+      </div>
+      <div>
+        <h6 class="card-title mb-0 fw-bold text-dark">Configuración del Reporte</h6>
+        <small class="text-muted">Selecciona las categorías específicas o exporta todo el inventario completo</small>
+      </div>
+    </div>
+
+    <div class="card-body p-4">
+
+      <!-- SELECCIÓN Y ESCRITURA DE CATEGORÍA -->
+      <div class="row g-3 mb-4">
+
+        <!-- Opción A: Seleccionar de las opciones existentes -->
+        <div class="col-12 col-md-5">
+          <label class="form-label text-muted small fw-bold text-uppercase tracking-wider">Opciones de categorías disponibles:</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light text-muted border-end-0">
+              <i class="bi bi-list-check"></i>
+            </span>
+            <select
+              class="form-select border-start-0"
+              (change)="nuevaCategoriaExportar = $any($event.target).value">
+              <option value="" disabled selected>-- Elige una categoría existente --</option>
+              @for (categoria of categorias; track categoria) {
+                <option [value]="categoria">{{ categoria }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Opción B: Escribir categoría manualmente si se desea -->
+        <div class="col-12 col-md-4">
+          <label class="form-label text-muted small fw-bold text-uppercase tracking-wider">O escribir manualmente:</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light text-muted border-end-0">
+              <i class="bi bi-pencil"></i>
+            </span>
+            <input
+              type="text"
+              class="form-control border-start-0"
+              name="nuevaCategoriaExportar"
+              [(ngModel)]="nuevaCategoriaExportar"
+              placeholder="Escribe la categoría...">
+          </div>
+        </div>
+
+        <!-- Botón para agregar -->
+        <div class="col-12 col-md-3 d-flex align-items-end">
+          <button
+            type="button"
+            class="btn btn-primary w-100 py-2 shadow-sm d-flex align-items-center justify-content-center fw-semibold"
+            (click)="agregarCategoriaExportar()">
+            <i class="bi bi-plus-circle me-1.5"></i>
+            Agregar categoría
+          </button>
+        </div>
+
+      </div>
+
+      <!-- BOTONES DE CATEGORÍAS EN CLIC RÁPIDO -->
+      @if (categorias.length > 0) {
+        <div class="mb-4 p-3 bg-light rounded-3 border">
+          <small class="text-muted d-block mb-2 fw-semibold">Haz clic directo sobre una opción para agregarla:</small>
+          <div class="d-flex flex-wrap gap-2">
+            @for (categoria of categorias; track categoria) {
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center"
+                (click)="nuevaCategoriaExportar = categoria; agregarCategoriaExportar()">
+                <i class="bi bi-tag me-1 text-primary"></i>
+                {{ categoria }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- LISTA DE CATEGORÍAS SELECCIONADAS -->
+      @if (categoriasSeleccionadas.length > 0) {
+        <div class="p-3.5 bg-light rounded-3 border mb-4">
+          <label class="form-label text-muted small fw-bold text-uppercase tracking-wider d-block mb-2.5">
+            Categorías Seleccionadas para Exportación ({{ categoriasSeleccionadas.length }})
+          </label>
+
+          <div class="d-flex flex-wrap gap-2">
+            @for (categoria of categoriasSeleccionadas; track categoria) {
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6 py-2 px-3 d-inline-flex align-items-center">
+                <i class="bi bi-tag-fill me-1.5 fs-7"></i>
+                {{ categoria }}
+                <button
+                  type="button"
+                  class="btn-close ms-2"
+                  style="font-size: 0.65rem;"
+                  aria-label="Quitar categoría"
+                  (click)="quitarCategoriaExportar(categoria)">
+                </button>
+              </span>
+            }
+          </div>
+        </div>
+      }
+
+      <hr class="my-4 text-muted opacity-25">
+
+      <!-- PIE DE ACCIÓN Y GENERACIÓN -->
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div class="d-flex align-items-center text-muted">
+          <i class="bi bi-info-circle fs-5 me-2.5 text-primary"></i>
+          @if (categoriasSeleccionadas.length === 0) {
+            <span class="small fw-medium">No has seleccionado categorías específicas. <strong>Se exportarán todos los productos del inventario.</strong></span>
+          } @else {
+            <span class="small fw-medium">Se exportarán únicamente los productos correspondientes a las <strong>{{ categoriasSeleccionadas.length }} categorías</strong> seleccionadas.</span>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-success btn-lg px-4 py-3 shadow fw-bold d-inline-flex align-items-center justify-content-center"
+          (click)="exportarExcel()">
+          <i class="bi bi-download me-2 fs-5"></i>
+          <span>Exportar Excel</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,21 @@
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.06) !important;
+}
+
+.stat-icon-wrapper {
+  width: 52px;
+  height: 52px;
+}
+
+.chart-container-wrapper {
+  max-width: 750px;
+}
+
+.tracking-wider {
+  letter-spacing: 0.06em;
+}

@@ -1,0 +1,95 @@
+/* Main Table Fixed Width Columns */
+.col-inv-num { width: 16%; }
+.col-serial { width: 16%; }
+.col-tipo { width: 12%; }
+.col-marca { width: 12%; }
+.col-estado { width: 12%; }
+.col-cable { width: 10%; }
+.col-categoria { width: 12%; }
+.col-acciones { width: 10%; min-width: 105px; text-align: center; }
+
+/* Table styling */
+.products-table-container {
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+
+.table thead th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 0.85rem 0.75rem;
+}
+
+.table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.table tbody td {
+  padding: 0.85rem 0.75rem;
+  color: #334155;
+}
+
+/* Color scale for product states from Green (Excelente) to Red (Malo) */
+.badge-estado-excelente {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+
+.badge-estado-muy-bueno {
+  background-color: #ecfdf5 !important;
+  color: #15803d !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+.badge-estado-bueno {
+  background-color: #fef9c3 !important;
+  color: #854d0e !important;
+  border: 1px solid #fef08a !important;
+}
+
+.badge-estado-regular {
+  background-color: #ffedd5 !important;
+  color: #c2410c !important;
+  border: 1px solid #fed7aa !important;
+}
+
+.badge-estado-malo {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  border: 1px solid #fca5a5 !important;
+}
+
+/* Detail Modal Specific Styling */
+.detail-info-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.85rem;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.detail-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0f172a;
+  margin-bottom: 0;
+  word-break: break-word;
+}

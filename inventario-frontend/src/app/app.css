@@ -1,0 +1,11 @@
+.page-item-btn {
+  border-radius: 0.375rem;
+}
+
+.table th, .table td {
+  padding: 0.85rem 0.75rem;
+}
+
+.badge {
+  font-weight: 500;
+}

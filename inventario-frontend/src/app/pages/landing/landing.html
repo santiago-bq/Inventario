@@ -1,0 +1,341 @@
+<div class="landing-page">
+  <!-- NAVBAR PÚBLICO -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3 shadow-xs">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary d-flex align-items-center fs-5" routerLink="/">
+        <div class="brand-icon me-2">
+          <i class="bi bi-box-seam-fill fs-4 text-primary"></i>
+        </div>
+        <span>Inventario Cívica</span>
+      </a>
+
+      <button
+        class="navbar-toggler border-0"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#landingNavbar"
+        aria-controls="landingNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="landingNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+          <li class="nav-item">
+            <a class="nav-link fw-medium text-dark px-3" href="#inicio">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium text-dark px-3" href="#funcionalidades">Funcionalidades</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium text-dark px-3" href="#proceso">Cómo funciona</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a class="btn btn-primary px-4 py-2 shadow-sm fw-semibold d-inline-flex align-items-center" routerLink="/app">
+            <span>Entrar al sistema</span>
+            <i class="bi bi-arrow-right-short fs-5 ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero position-relative overflow-hidden py-5 py-lg-6">
+      <div class="container position-relative z-1 py-4">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="hero-content pe-lg-4">
+              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fs-6 rounded-pill mb-3 d-inline-flex align-items-center">
+                <i class="bi bi-shield-check me-2"></i>
+                Sistema de gestión de inventario empresarial
+              </span>
+
+              <h1 class="display-4 fw-extrabold text-dark mb-4 lh-sm">
+                Gestiona tu inventario <span class="text-gradient">de forma simple</span> y organizada.
+              </h1>
+
+              <p class="lead text-secondary mb-4 fs-5 fw-normal">
+                Registra, consulta, actualiza, elimina y exporta la información de tus productos con total control y eficiencia desde una plataforma moderna.
+              </p>
+
+              <div class="d-flex gap-3 flex-wrap align-items-center pt-2">
+                <a class="btn btn-primary btn-lg px-4 py-3 shadow fw-semibold d-inline-flex align-items-center" routerLink="/app">
+                  <i class="bi bi-box-arrow-in-right me-2 fs-5"></i>
+                  <span>Entrar al sistema</span>
+                </a>
+
+                <a class="btn btn-outline-secondary btn-lg px-4 py-3 fw-semibold d-inline-flex align-items-center" href="#funcionalidades">
+                  <i class="bi bi-grid-3x3-gap me-2"></i>
+                  <span>Ver funcionalidades</span>
+                </a>
+              </div>
+
+              <!-- STATS STRIP -->
+              <div class="row g-4 mt-4 pt-3 border-top">
+                <div class="col-auto">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill text-success fs-4 me-2"></i>
+                    <div>
+                      <h6 class="fw-bold mb-0 text-dark">Control en tiempo real</h6>
+                      <small class="text-muted">Inventario centralizado</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-auto me-md-4">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-file-earmark-excel-fill text-success fs-4 me-2"></i>
+                    <div>
+                      <h6 class="fw-bold mb-0 text-dark">Exportación Excel</h6>
+                      <small class="text-muted">Filtros por categoría</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-visual-card p-4 p-md-5 rounded-4 shadow-xl text-center bg-white border">
+              <div class="hero-icon-wrapper mx-auto mb-4 bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center">
+                <i class="bi bi-box-seam fs-1"></i>
+              </div>
+
+              <h3 class="fw-bold text-dark mb-2">Inventario Cívica</h3>
+              <p class="text-secondary mb-4">
+                Una solución integral para la administración, rastreo y control de equipos y materiales.
+              </p>
+
+              <div class="p-3 bg-light rounded-3 text-start mb-4 border">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="small fw-semibold text-muted">Estado del sistema</span>
+                  <span class="badge bg-success-subtle text-success border border-success-subtle">Operativo</span>
+                </div>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-primary" role="progressbar" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <a routerLink="/app" class="btn btn-primary w-100 py-2.5 fw-semibold shadow-sm">
+                Ir al Dashboard <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDADES SECTION -->
+    <section id="funcionalidades" class="py-6 bg-light border-top border-bottom">
+      <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+          <span class="text-primary fw-bold text-uppercase tracking-wider small d-block mb-2">
+            Módulos del Sistema
+          </span>
+          <h2 class="fw-extrabold text-dark display-6 mb-3">
+            Todo lo que necesitas para tu inventario
+          </h2>
+          <p class="text-secondary fs-5 mb-0">
+            El sistema reúne herramientas eficientes para administrar, consultar y reportar la información de tus productos.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 1: Gestión de inventario -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-top p-4">
+              <div class="feature-icon bg-primary-subtle text-primary mb-4 rounded-3 d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-box-seam fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Gestión de inventario</h5>
+              <p class="text-secondary mb-0">
+                Consulta todos los productos registrados y navega cómodamente por el inventario mediante tablas estables con paginación.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Consultas -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-top p-4">
+              <div class="feature-icon bg-info-subtle text-info mb-4 rounded-3 d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-search fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Consultas avanzadas</h5>
+              <p class="text-secondary mb-0">
+                Filtra productos por número de inventario, serial, tipo, marca, estado o categoría de manera instantánea.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Edición -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-top p-4">
+              <div class="feature-icon bg-warning-subtle text-warning mb-4 rounded-3 d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-pencil-square fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Edición de productos</h5>
+              <p class="text-secondary mb-0">
+                Actualiza las especificaciones y estado de cualquier producto directamente desde su ventana interactiva de detalle.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Eliminación -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-top p-4">
+              <div class="feature-icon bg-danger-subtle text-danger mb-4 rounded-3 d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-trash fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Eliminación segura</h5>
+              <p class="text-secondary mb-0">
+                Elimina elementos del inventario con una confirmación clara para evitar borrados accidentales de información.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5: Categorías -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-top p-4">
+              <div class="feature-icon bg-purple-subtle text-purple mb-4 rounded-3 d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-folder2-open fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Gestión de categorías</h5>
+              <p class="text-secondary mb-0">
+                Organiza tus equipos por categorías y crea nuevas clasificaciones dinámicamente según tus necesidades.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 6: Exportación -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-top p-4">
+              <div class="feature-icon bg-success-subtle text-success mb-4 rounded-3 d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-file-earmark-excel fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Exportación a Excel</h5>
+              <p class="text-secondary mb-0">
+                Genera hojas de cálculo en Excel filtradas por una o varias categorías para análisis y auditoría.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 7: Registro de productos -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-top p-4">
+              <div class="feature-icon bg-teal-subtle text-teal mb-4 rounded-3 d-inline-flex align-items-center justify-content-center">
+                <i class="bi bi-plus-circle fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Registro de productos</h5>
+              <p class="text-secondary mb-0">
+                Ingresa nuevos productos asignando automáticamente su número de inventario consecutivo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA / PROCESO -->
+    <section id="proceso" class="py-6 bg-white">
+      <div class="container py-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+          <span class="text-primary fw-bold text-uppercase tracking-wider small d-block mb-2">
+            Flujo de Trabajo
+          </span>
+          <h2 class="fw-extrabold text-dark display-6 mb-3">
+            Así funciona el sistema
+          </h2>
+          <p class="text-secondary fs-5 mb-0">
+            Cinco pasos sencillos para mantener el control completo de tu inventario.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg">
+            <div class="process-card p-4 rounded-4 bg-light border text-center h-100">
+              <span class="process-step-badge bg-primary text-white font-monospace fw-bold mb-3 d-inline-block">01</span>
+              <h6 class="fw-bold text-dark mb-2">Registrar</h6>
+              <p class="text-secondary small mb-0">Agrega productos con número consecutivo.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="process-card p-4 rounded-4 bg-light border text-center h-100">
+              <span class="process-step-badge bg-primary text-white font-monospace fw-bold mb-3 d-inline-block">02</span>
+              <h6 class="fw-bold text-dark mb-2">Organizar</h6>
+              <p class="text-secondary small mb-0">Asigna categoría, estado y especificaciones.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="process-card p-4 rounded-4 bg-light border text-center h-100">
+              <span class="process-step-badge bg-primary text-white font-monospace fw-bold mb-3 d-inline-block">03</span>
+              <h6 class="fw-bold text-dark mb-2">Consultar</h6>
+              <p class="text-secondary small mb-0">Encuentra elementos mediante el buscador.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="process-card p-4 rounded-4 bg-light border text-center h-100">
+              <span class="process-step-badge bg-primary text-white font-monospace fw-bold mb-3 d-inline-block">04</span>
+              <h6 class="fw-bold text-dark mb-2">Actualizar</h6>
+              <p class="text-secondary small mb-0">Modifica datos desde la ventana de detalle.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="process-card p-4 rounded-4 bg-light border text-center h-100">
+              <span class="process-step-badge bg-primary text-white font-monospace fw-bold mb-3 d-inline-block">05</span>
+              <h6 class="fw-bold text-dark mb-2">Exportar</h6>
+              <p class="text-secondary small mb-0">Genera reportes descargables en Excel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section py-6 bg-primary position-relative overflow-hidden">
+      <div class="container position-relative z-1">
+        <div class="cta-card text-center text-white py-5 px-4 max-w-800 mx-auto">
+          <div class="mb-3">
+            <i class="bi bi-box-arrow-in-right display-3"></i>
+          </div>
+          <h2 class="display-6 fw-extrabold mb-3">
+            ¿Listo para administrar tu inventario?
+          </h2>
+          <p class="fs-5 text-white-50 mb-4">
+            Accede inmediatamente al sistema interno y empieza a gestionar tus productos.
+          </p>
+          <a class="btn btn-light btn-lg px-5 py-3 shadow fw-bold text-primary" routerLink="/app">
+            Entrar al sistema <i class="bi bi-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4 border-top bg-white">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-box-seam-fill text-primary me-2 fs-5"></i>
+        <span class="fw-bold text-dark">Inventario Cívica</span>
+      </div>
+
+      <small class="text-secondary">
+        &copy; {{ 2026 }} Inventario Cívica — Todos los derechos reservados.
+      </small>
+
+      <div>
+        <a routerLink="/app" class="text-decoration-none text-primary fw-medium small">
+          Acceder al Panel
+        </a>
+      </div>
+    </div>
+  </footer>
+</div>

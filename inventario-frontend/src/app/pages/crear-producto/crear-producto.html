@@ -1,0 +1,233 @@
+<div class="container py-4">
+
+  <!-- ENCABEZADO Y VOLVER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-1 text-primary fw-bold d-flex align-items-center">
+        <i class="bi bi-plus-circle me-2 fs-2 text-primary"></i>
+        Crear producto
+      </h1>
+      <p class="text-muted mb-0 small">
+        Registra un nuevo elemento en el inventario con número asignado automáticamente.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary px-3 shadow-sm d-flex align-items-center"
+      routerLink="/app/inventario">
+      <i class="bi bi-arrow-left me-1"></i>
+      Volver
+    </button>
+  </div>
+
+  <!-- TARJETA DEL FORMULARIO -->
+  <div class="card shadow-sm create-card">
+    
+    <div class="card-header bg-white py-3 border-bottom">
+      <h6 class="card-title mb-0 fw-bold text-dark d-flex align-items-center">
+        <i class="bi bi-pencil-square me-2 text-primary"></i>
+        Datos del producto
+      </h6>
+    </div>
+
+    <div class="card-body p-4">
+
+      @if (mensajeError) {
+        <div class="alert alert-danger alert-dismissible fade show mb-4 shadow-sm" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ mensajeError }}
+        </div>
+      }
+
+      <form (ngSubmit)="guardarProducto()">
+
+        <div class="form-section-title mb-3">
+          <i class="bi bi-info-circle me-1"></i> Información Principal
+        </div>
+
+        <div class="row g-3 mb-4">
+
+          <!-- NÚMERO DE INVENTARIO -->
+          <div class="col-12 col-md-6">
+            <label class="form-label">Número de inventario</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted">
+                <i class="bi bi-hash"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control bg-light font-monospace fw-bold text-primary"
+                name="numeroInventario"
+                [(ngModel)]="producto.numeroInventario"
+                [placeholder]="cargandoNumero ? 'Generando...' : ''"
+                readonly>
+            </div>
+            <small class="text-muted font-size-12 mt-1 d-block">Generado de forma consecutiva e inalterable.</small>
+          </div>
+
+          <!-- SERIAL -->
+          <div class="col-12 col-md-6">
+            <label class="form-label">Serial <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted">
+                <i class="bi bi-barcode"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control font-monospace"
+                name="serial"
+                [(ngModel)]="producto.serial"
+                placeholder="Ej: ABC123456"
+                required>
+            </div>
+          </div>
+
+          <!-- TIPO -->
+          <div class="col-12 col-md-6">
+            <label class="form-label">Tipo <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="tipo"
+              [(ngModel)]="producto.tipo"
+              placeholder="Ej: Computador"
+              required>
+          </div>
+
+          <!-- MARCA -->
+          <div class="col-12 col-md-6">
+            <label class="form-label">Marca <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="marca"
+              [(ngModel)]="producto.marca"
+              placeholder="Ej: Lenovo"
+              required>
+          </div>
+
+        </div>
+
+        <div class="form-section-title mb-3 pt-3 border-top">
+          <i class="bi bi-sliders me-1"></i> Estado y Clasificación
+        </div>
+
+        <div class="row g-3 mb-4">
+
+          <!-- ESTADO -->
+          <div class="col-12 col-md-6">
+            <label class="form-label">Estado <span class="text-danger">*</span></label>
+            <select
+              class="form-select"
+              name="estado"
+              [(ngModel)]="producto.estado"
+              required>
+              <option value="" disabled>Selecciona un estado</option>
+              <option value="Excelente">Excelente</option>
+              <option value="Muy bueno">Muy bueno</option>
+              <option value="Bueno">Bueno</option>
+              <option value="Regular">Regular</option>
+              <option value="Malo">Malo</option>
+            </select>
+          </div>
+
+          <!-- CABLE -->
+          <div class="col-12 col-md-6">
+            <label class="form-label">Cable <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="cable"
+              [(ngModel)]="producto.cable"
+              placeholder="Ej: Sí"
+              required>
+          </div>
+
+          <!-- CATEGORÍA -->
+          <div class="col-12 col-md-6">
+            <label class="form-label">Categoría <span class="text-danger">*</span></label>
+            <select
+              class="form-select"
+              name="categoria"
+              [(ngModel)]="producto.categoria"
+              (change)="seleccionarCategoria()"
+              required>
+              <option value="" disabled>Selecciona una categoría</option>
+              @for (categoria of categorias; track categoria) {
+                <option [value]="categoria">{{ categoria }}</option>
+              }
+              <option value="__nueva__">+ Crear nueva categoría</option>
+            </select>
+          </div>
+
+          <!-- NUEVA CATEGORÍA (OPCIONAL DINÁMICA) -->
+          @if (mostrarNuevaCategoria) {
+            <div class="col-12 col-md-6">
+              <label class="form-label">Nueva categoría <span class="text-primary">*</span></label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  name="nuevaCategoria"
+                  [(ngModel)]="nuevaCategoria"
+                  placeholder="Ej: Prueba">
+                <button
+                  type="button"
+                  class="btn btn-primary px-3"
+                  (click)="agregarNuevaCategoria()">
+                  Agregar
+                </button>
+              </div>
+            </div>
+          }
+
+        </div>
+
+        <div class="form-section-title mb-3 pt-3 border-top">
+          <i class="bi bi-card-text me-1"></i> Detalles Adicionales
+        </div>
+
+        <div class="row g-3 mb-4">
+          <!-- OBSERVACIÓN -->
+          <div class="col-12">
+            <label class="form-label">Observación</label>
+            <textarea
+              class="form-control"
+              name="observacion"
+              [(ngModel)]="producto.observacion"
+              placeholder="Ej: Sin observaciones"
+              rows="3">
+            </textarea>
+          </div>
+        </div>
+
+        <!-- BOTONES DEL FORMULARIO -->
+        <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+          <button
+            type="button"
+            class="btn btn-outline-secondary px-4"
+            routerLink="/app/inventario">
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-success px-4 shadow-sm fw-semibold"
+            [disabled]="guardando || cargandoNumero">
+            @if (guardando) {
+              <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+              Guardando...
+            } @else {
+              <i class="bi bi-check-circle me-1"></i>
+              Crear producto
+            }
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

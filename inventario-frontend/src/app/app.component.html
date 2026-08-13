@@ -1,0 +1,283 @@
+<div class="container py-4">
+  <!-- Encabezado de la Aplicación -->
+  <header class="mb-4 pb-2 border-bottom d-flex justify-content-between align-items-center">
+    <div>
+      <h1 class="h3 mb-0 text-primary fw-bold">
+        <i class="bi bi-box-seam me-2"></i>Gestión de Inventario
+      </h1>
+      <small class="text-muted">Módulo de Administración de Productos</small>
+    </div>
+    <span class="badge bg-primary fs-6 px-3 py-2">Angular Standalone</span>
+  </header>
+
+  <!-- Mensajes de Alerta / Notificaciones -->
+  <div *ngIf="mensajeAlerta" class="alert alert-{{ tipoAlerta }} alert-dismissible fade show shadow-sm mb-4" role="alert">
+    <i class="bi bi-info-circle-fill me-2"></i>{{ mensajeAlerta }}
+    <button type="button" class="btn-close" (click)="mensajeAlerta = null" aria-label="Cerrar"></button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FORMULARIO DE PRODUCTO (AGREGAR / EDITAR)  -->
+  <!-- ========================================== -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+      <h5 class="card-title mb-0 fw-bold text-secondary">
+        <i class="bi" [ngClass]="editMode ? 'bi-pencil-square text-warning' : 'bi-plus-circle-fill text-success'"></i>
+        {{ editMode ? 'Editar Producto' : 'Agregar Producto' }}
+      </h5>
+      <span *ngIf="editMode" class="badge bg-warning text-dark">Modo Edición</span>
+    </div>
+    <div class="card-body">
+      <form #productoForm="ngForm" (ngSubmit)="guardarProducto(productoForm)" class="row g-3" novalidate>
+        
+        <!-- Código -->
+        <div class="col-md-3">
+          <label for="codigo" class="form-label fw-semibold">Código <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            id="codigo"
+            name="codigo"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': (formularioEnviado || codigoInput.touched) && (!producto.codigo || producto.codigo.trim() === '') }"
+            [(ngModel)]="producto.codigo"
+            #codigoInput="ngModel"
+            placeholder="Ej. P001"
+            required
+          />
+          <div class="invalid-feedback">
+            El código es obligatorio.
+          </div>
+        </div>
+
+        <!-- Nombre -->
+        <div class="col-md-3">
+          <label for="nombre" class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': (formularioEnviado || nombreInput.touched) && (!producto.nombre || producto.nombre.trim() === '') }"
+            [(ngModel)]="producto.nombre"
+            #nombreInput="ngModel"
+            placeholder="Ej. Teclado"
+            required
+          />
+          <div class="invalid-feedback">
+            El nombre es obligatorio.
+          </div>
+        </div>
+
+        <!-- Precio -->
+        <div class="col-md-3">
+          <label for="precio" class="form-label fw-semibold">Precio <span class="text-danger">*</span></label>
+          <div class="input-group has-validation">
+            <span class="input-group-text">$</span>
+            <input
+              type="number"
+              id="precio"
+              name="precio"
+              class="form-control"
+              [ngClass]="{ 'is-invalid': (formularioEnviado || precioInput.touched) && !esEnteroValido(producto.precio) }"
+              [(ngModel)]="producto.precio"
+              #precioInput="ngModel"
+              placeholder="0"
+              min="1"
+              step="1"
+              (keypress)="permitirSoloEnteros($event)"
+              required
+            />
+            <div class="invalid-feedback">
+              El precio debe ser un número entero mayor que 0 (sin decimales).
+            </div>
+          </div>
+        </div>
+
+        <!-- Cantidad -->
+        <div class="col-md-3">
+          <label for="cantidad" class="form-label fw-semibold">Cantidad <span class="text-danger">*</span></label>
+          <input
+            type="number"
+            id="cantidad"
+            name="cantidad"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': (formularioEnviado || cantidadInput.touched) && (producto.cantidad === null || producto.cantidad === undefined || producto.cantidad < 0) }"
+            [(ngModel)]="producto.cantidad"
+            #cantidadInput="ngModel"
+            placeholder="0"
+            min="0"
+            step="1"
+            (keypress)="permitirSoloEnteros($event)"
+            required
+          />
+          <div class="invalid-feedback">
+            La cantidad debe ser mayor o igual a 0.
+          </div>
+        </div>
+
+        <!-- Botones del Formulario -->
+        <div class="col-12 text-end mt-4">
+          <button type="submit" class="btn btn-primary px-4 me-2" *ngIf="!editMode">
+            <i class="bi bi-check-circle me-1"></i>Guardar
+          </button>
+          
+          <button type="button" class="btn btn-outline-secondary px-3" (click)="limpiarFormulario(productoForm)" *ngIf="!editMode">
+            <i class="bi bi-eraser me-1"></i>Limpiar
+          </button>
+
+          <button type="submit" class="btn btn-warning text-dark fw-semibold px-4 me-2" *ngIf="editMode">
+            <i class="bi bi-arrow-clockwise me-1"></i>Actualizar
+          </button>
+
+          <button type="button" class="btn btn-secondary px-3" (click)="cancelarEdicion(productoForm)" *ngIf="editMode">
+            <i class="bi bi-x-circle me-1"></i>Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- BUSCADOR DE PRODUCTOS                      -->
+  <!-- ========================================== -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <form (ngSubmit)="buscar()" class="row g-2 align-items-center">
+        <div class="col-md-3">
+          <label for="criterioBusqueda" class="form-label mb-0 fw-semibold text-muted small">Buscar por:</label>
+          <select id="criterioBusqueda" name="criterioBusqueda" [(ngModel)]="criterioBusqueda" class="form-select">
+            <option value="codigo">Código</option>
+            <option value="nombre">Nombre</option>
+            <option value="precio">Precio</option>
+          </select>
+        </div>
+        
+        <div class="col-md-6">
+          <label for="valorBusqueda" class="form-label mb-0 fw-semibold text-muted small">Término de búsqueda:</label>
+          <div class="input-group">
+            <input
+              type="text"
+              id="valorBusqueda"
+              name="valorBusqueda"
+              class="form-control"
+              [(ngModel)]="valorBusqueda"
+              [placeholder]="'Ingrese ' + criterioBusqueda + '...'"
+            />
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-search me-1"></i>Buscar
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end justify-content-end">
+          <button type="button" class="btn btn-outline-secondary w-100 mt-3 mt-md-0" (click)="limpiarBusqueda()" *ngIf="esBusqueda || valorBusqueda">
+            <i class="bi bi-x-lg me-1"></i>Mostrar Todos
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TABLA DE PRODUCTOS                         -->
+  <!-- ========================================== -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+      <h5 class="card-title mb-0 fw-bold text-secondary">
+        <i class="bi bi-list-stars me-2 text-primary"></i>Lista de Productos
+      </h5>
+      <span class="badge bg-secondary">Total: {{ totalElements }}</span>
+    </div>
+    
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-striped mb-0 align-middle">
+          <thead class="table-light">
+            <tr>
+              <th scope="col" class="ps-3">ID</th>
+              <th scope="col">Código</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Precio</th>
+              <th scope="col">Cantidad</th>
+              <th scope="col" class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of productos">
+              <th scope="row" class="ps-3 text-muted">{{ p.id }}</th>
+              <td><span class="badge bg-light text-dark border fw-bold">{{ p.codigo }}</span></td>
+              <td class="fw-semibold">{{ p.nombre }}</td>
+              <td class="text-success fw-bold">${{ p.precio | number:'1.0-0' }}</td>
+              <td>
+                <span class="badge" [ngClass]="p.cantidad > 0 ? 'bg-info text-dark' : 'bg-danger'">
+                  {{ p.cantidad }}
+                </span>
+              </td>
+              <td class="text-center">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-warning text-dark me-2 shadow-sm fw-semibold"
+                  (click)="editarProducto(p)"
+                  title="Editar Producto"
+                >
+                  <i class="bi bi-pencil-fill me-1"></i>Editar
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-danger shadow-sm fw-semibold"
+                  (click)="eliminarProducto(p.id)"
+                  title="Eliminar Producto"
+                >
+                  <i class="bi bi-trash-fill me-1"></i>Eliminar
+                </button>
+              </td>
+            </tr>
+
+            <!-- Mensaje cuando la tabla está vacía -->
+            <tr *ngIf="productos.length === 0">
+              <td colspan="6" class="text-center py-4 text-muted">
+                <i class="bi bi-inbox fs-2 d-block mb-2 text-secondary"></i>
+                No se encontraron productos registrados.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGINACIÓN                                 -->
+    <!-- ========================================== -->
+    <div class="card-footer bg-white py-3 d-flex justify-content-between align-items-center">
+      <div class="text-muted small">
+        Página <span class="fw-bold">{{ page + 1 }}</span> de <span class="fw-bold">{{ totalPages > 0 ? totalPages : 1 }}</span> 
+        (Total {{ totalElements }} registros)
+      </div>
+
+      <nav aria-label="Navegación de productos">
+        <ul class="pagination pagination-sm mb-0">
+          <!-- Botón Anterior -->
+          <li class="page-item" [ngClass]="{ 'disabled': page === 0 }">
+            <button type="button" class="btn btn-sm btn-outline-primary me-1" (click)="paginaAnterior()" [disabled]="page === 0">
+              <i class="bi bi-chevron-left me-1"></i>Anterior
+            </button>
+          </li>
+
+          <!-- Indicador de Página -->
+          <li class="page-item disabled px-2 d-flex align-items-center">
+            <span class="badge bg-light text-primary border">Página {{ page + 1 }} / {{ totalPages > 0 ? totalPages : 1 }}</span>
+          </li>
+
+          <!-- Botón Siguiente -->
+          <li class="page-item" [ngClass]="{ 'disabled': totalPages <= 1 || page >= totalPages - 1 }">
+            <button type="button" class="btn btn-sm btn-outline-primary ms-1" (click)="paginaSiguiente()" [disabled]="totalPages <= 1 || page >= totalPages - 1">
+              Siguiente<i class="bi bi-chevron-right ms-1"></i>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
