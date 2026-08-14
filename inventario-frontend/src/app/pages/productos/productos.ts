@@ -6,6 +6,7 @@ import { utils, writeFileXLSX } from 'xlsx';
 
 import { ProductoService } from '../../services/producto.service';
 import { Producto, PageProducto } from '../../models/producto.model';
+import { NotificacionService } from '../../services/notificacion.service';
 
 @Component({
   selector: 'app-productos',
@@ -49,6 +50,7 @@ export class Productos implements OnInit {
 
   constructor(
     private productoService: ProductoService,
+    private notificacion: NotificacionService,
     private cdRef: ChangeDetectorRef
   ) {}
 
@@ -73,8 +75,6 @@ export class Productos implements OnInit {
 
         next: (data: PageProducto) => {
 
-          console.log('PRODUCTOS RECIBIDOS:', data);
-
           this.productos = data.content ?? [];
 
           this.totalElements =
@@ -87,18 +87,18 @@ export class Productos implements OnInit {
 
         },
 
-        error: (error) => {
-
-          console.error(
-            'ERROR AL OBTENER PRODUCTOS:',
-            error
-          );
+        error: () => {
 
           this.productos = [];
 
           this.totalElements = 0;
 
           this.totalPages = 0;
+
+          this.notificacion.error(
+            'Error de conexión',
+            'No se pudo conectar con el servidor. Verifica que el backend esté en ejecución.'
+          );
 
           this.cdRef.detectChanges();
 
@@ -115,197 +115,186 @@ export class Productos implements OnInit {
 
   buscarProductos(): void {
 
-  const termino = this.terminoBusqueda.trim();
+    const termino = this.terminoBusqueda.trim();
 
-  if (!termino) {
-    this.cargarProductos();
-    return;
-  }
-
-  switch (this.campoBusqueda) {
-
-    case 'numeroInventario': {
-
-      const numero = Number(termino);
-
-      if (isNaN(numero)) {
-
-        alert('El número de inventario debe ser numérico.');
-
-        return;
-      }
-
-      this.productoService
-        .buscarPorNumeroInventario(numero)
-        .subscribe({
-
-          next: (producto) => {
-
-            this.productos = [producto];
-
-            this.totalElements = 1;
-            this.totalPages = 1;
-            this.page = 0;
-
-            this.cdRef.detectChanges();
-
-          },
-
-          error: (error) => {
-
-            console.error(
-              'ERROR AL BUSCAR POR NÚMERO:',
-              error
-            );
-
-            this.productos = [];
-            this.totalElements = 0;
-            this.totalPages = 0;
-
-            this.cdRef.detectChanges();
-
-          }
-
-        });
-
-      break;
+    if (!termino) {
+      this.cargarProductos();
+      return;
     }
 
+    const manejarError = () => {
 
-    case 'serial':
+      this.productos = [];
+      this.totalElements = 0;
+      this.totalPages = 0;
 
-      this.productoService
-        .buscarPorSerial(termino)
-        .subscribe({
+      this.notificacion.error(
+        'Error de búsqueda',
+        'No se pudo completar la búsqueda. Verifica la conexión con el servidor.'
+      );
 
-          next: (productos) => {
+      this.cdRef.detectChanges();
 
-            this.mostrarResultadosBusqueda(productos);
+    };
 
-          },
+    switch (this.campoBusqueda) {
 
-          error: (error) => {
+      case 'numeroInventario': {
 
-            console.error(
-              'ERROR AL BUSCAR POR SERIAL:',
-              error
-            );
+        const numero = Number(termino);
 
-          }
+        if (isNaN(numero)) {
 
-        });
+          this.notificacion.advertencia(
+            'Valor inválido',
+            'El número de inventario debe ser numérico.'
+          );
 
-      break;
+          return;
+        }
 
+        this.productoService
+          .buscarPorNumeroInventario(numero)
+          .subscribe({
 
-    case 'tipo':
+            next: (producto) => {
 
-      this.productoService
-        .buscarPorTipo(termino)
-        .subscribe({
+              this.productos = [producto];
 
-          next: (productos) => {
+              this.totalElements = 1;
+              this.totalPages = 1;
+              this.page = 0;
 
-            this.mostrarResultadosBusqueda(productos);
+              this.cdRef.detectChanges();
 
-          },
+            },
 
-          error: (error) => {
+            error: (error) => {
 
-            console.error(
-              'ERROR AL BUSCAR POR TIPO:',
-              error
-            );
+              if (error.status === 404) {
 
-          }
+                this.productos = [];
+                this.totalElements = 0;
+                this.totalPages = 0;
 
-        });
+                this.notificacion.advertencia(
+                  'Sin resultados',
+                  `No se encontró ningún producto con el número de inventario "${termino}".`
+                );
 
-      break;
+                this.cdRef.detectChanges();
 
+              } else {
+                manejarError();
+              }
 
-    case 'marca':
+            }
 
-      this.productoService
-        .buscarPorMarca(termino)
-        .subscribe({
+          });
 
-          next: (productos) => {
-
-            this.mostrarResultadosBusqueda(productos);
-
-          },
-
-          error: (error) => {
-
-            console.error(
-              'ERROR AL BUSCAR POR MARCA:',
-              error
-            );
-
-          }
-
-        });
-
-      break;
+        break;
+      }
 
 
-    case 'estado':
+      case 'serial':
 
-      this.productoService
-        .buscarPorEstado(termino)
-        .subscribe({
+        this.productoService
+          .buscarPorSerial(termino)
+          .subscribe({
 
-          next: (productos) => {
+            next: (productos) => {
 
-            this.mostrarResultadosBusqueda(productos);
+              this.mostrarResultadosBusqueda(productos, termino);
 
-          },
+            },
 
-          error: (error) => {
+            error: manejarError
 
-            console.error(
-              'ERROR AL BUSCAR POR ESTADO:',
-              error
-            );
+          });
 
-          }
-
-        });
-
-      break;
+        break;
 
 
-    case 'categoria':
+      case 'tipo':
 
-      this.productoService
-        .buscarPorCategoria(termino)
-        .subscribe({
+        this.productoService
+          .buscarPorTipo(termino)
+          .subscribe({
 
-          next: (productos) => {
+            next: (productos) => {
 
-            this.mostrarResultadosBusqueda(productos);
+              this.mostrarResultadosBusqueda(productos, termino);
 
-          },
+            },
 
-          error: (error) => {
+            error: manejarError
 
-            console.error(
-              'ERROR AL BUSCAR POR CATEGORÍA:',
-              error
-            );
+          });
 
-          }
+        break;
 
-        });
 
-      break;
+      case 'marca':
+
+        this.productoService
+          .buscarPorMarca(termino)
+          .subscribe({
+
+            next: (productos) => {
+
+              this.mostrarResultadosBusqueda(productos, termino);
+
+            },
+
+            error: manejarError
+
+          });
+
+        break;
+
+
+      case 'estado':
+
+        this.productoService
+          .buscarPorEstado(termino)
+          .subscribe({
+
+            next: (productos) => {
+
+              this.mostrarResultadosBusqueda(productos, termino);
+
+            },
+
+            error: manejarError
+
+          });
+
+        break;
+
+
+      case 'categoria':
+
+        this.productoService
+          .buscarPorCategoria(termino)
+          .subscribe({
+
+            next: (productos) => {
+
+              this.mostrarResultadosBusqueda(productos, termino);
+
+            },
+
+            error: manejarError
+
+          });
+
+        break;
+
+    }
 
   }
 
-  }
-
-  mostrarResultadosBusqueda(productos: Producto[]): void {
+  mostrarResultadosBusqueda(productos: Producto[], termino: string): void {
 
     this.productos = productos;
 
@@ -313,10 +302,14 @@ export class Productos implements OnInit {
     this.totalPages = 1;
     this.page = 0;
 
-    console.log(
-      'RESULTADOS DE LA CONSULTA:',
-      productos
-    );
+    if (productos.length === 0) {
+
+      this.notificacion.advertencia(
+        'Sin resultados',
+        `No se encontraron productos para "${termino}".`
+      );
+
+    }
 
     this.cdRef.detectChanges();
 
@@ -369,11 +362,11 @@ export class Productos implements OnInit {
 
         },
 
-        error: (error) => {
+        error: () => {
 
-          console.error(
-            'ERROR AL CARGAR CATEGORÍAS:',
-            error
+          this.notificacion.error(
+            'Error',
+            'No se pudieron cargar las categorías.'
           );
 
         }
@@ -469,8 +462,9 @@ export class Productos implements OnInit {
             productosExportar.length === 0
           ) {
 
-            alert(
-              'No hay productos para exportar.'
+            this.notificacion.advertencia(
+              'Sin datos para exportar',
+              'No hay productos que coincidan con las categorías seleccionadas.'
             );
 
             return;
@@ -530,13 +524,18 @@ export class Productos implements OnInit {
             'inventario.xlsx'
           );
 
+          this.notificacion.exito(
+            'Exportación completada',
+            `Se exportaron ${productosExportar.length} productos correctamente.`
+          );
+
         },
 
-        error: (error) => {
+        error: () => {
 
-          console.error(
-            'ERROR AL EXPORTAR:',
-            error
+          this.notificacion.error(
+            'Error al exportar',
+            'No se pudo conectar con el servidor para obtener los datos.'
           );
 
         }
@@ -628,8 +627,9 @@ export class Productos implements OnInit {
 
     if (!this.productoSeleccionado?.id) {
 
-      console.error(
-        'NO HAY ID DEL PRODUCTO'
+      this.notificacion.error(
+        'Error',
+        'No se pudo identificar el producto a actualizar.'
       );
 
       return;
@@ -680,28 +680,48 @@ export class Productos implements OnInit {
 
           this.guardando = false;
 
+          this.notificacion.exito(
+            'Producto actualizado',
+            'Los cambios se guardaron correctamente.'
+          );
+
           this.cdRef.detectChanges();
 
         },
 
         error: (error) => {
 
-          console.error(
-            'ERROR AL ACTUALIZAR:',
-            error
-          );
-
-          console.error(
-            'STATUS:',
-            error.status
-          );
-
-          console.error(
-            'ERROR BACKEND:',
-            error.error
-          );
-
           this.guardando = false;
+
+          if (error.status === 409) {
+
+            this.notificacion.error(
+              'Número de inventario duplicado',
+              'Ya existe un producto con ese número de inventario.'
+            );
+
+          } else if (error.status === 404) {
+
+            this.notificacion.error(
+              'Producto no encontrado',
+              'El producto que intentas actualizar ya no existe en el sistema.'
+            );
+
+          } else if (error.status === 0) {
+
+            this.notificacion.error(
+              'Sin conexión',
+              'No se pudo conectar con el servidor. Verifica que el backend esté activo.'
+            );
+
+          } else {
+
+            this.notificacion.error(
+              'Error al actualizar',
+              'No se pudieron guardar los cambios. Inténtalo nuevamente.'
+            );
+
+          }
 
           this.cdRef.detectChanges();
 
@@ -782,28 +802,41 @@ export class Productos implements OnInit {
 
           this.eliminando = false;
 
+          this.notificacion.exito(
+            'Producto eliminado',
+            'El producto fue eliminado correctamente del inventario.'
+          );
+
           this.cdRef.detectChanges();
 
         },
 
         error: (error) => {
 
-          console.error(
-            'ERROR AL ELIMINAR:',
-            error
-          );
-
-          console.error(
-            'STATUS:',
-            error.status
-          );
-
-          console.error(
-            'ERROR BACKEND:',
-            error.error
-          );
-
           this.eliminando = false;
+
+          if (error.status === 404) {
+
+            this.notificacion.error(
+              'Producto no encontrado',
+              'El producto que intentas eliminar ya no existe.'
+            );
+
+          } else if (error.status === 0) {
+
+            this.notificacion.error(
+              'Sin conexión',
+              'No se pudo conectar con el servidor.'
+            );
+
+          } else {
+
+            this.notificacion.error(
+              'Error al eliminar',
+              'No se pudo eliminar el producto. Inténtalo de nuevo.'
+            );
+
+          }
 
           this.cdRef.detectChanges();
 

@@ -1,0 +1,20 @@
+<div class="toast-container-custom">
+  @for (n of notificaciones; track n.id) {
+    <div class="toast-item" [class]="clasePorTipo(n.tipo)">
+      <div class="toast-icon">
+        <i class="bi" [class]="iconoPorTipo(n.tipo)"></i>
+      </div>
+      <div class="toast-body">
+        <div class="toast-titulo">{{ n.titulo }}</div>
+        <div class="toast-mensaje">{{ n.mensaje }}</div>
+      </div>
+      <button
+        type="button"
+        class="toast-close"
+        (click)="cerrar(n.id)"
+        aria-label="Cerrar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+  }
+</div>

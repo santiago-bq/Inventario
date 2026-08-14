@@ -5,13 +5,16 @@ import {
   RouterOutlet
 } from '@angular/router';
 
+import { NotificacionToastComponent } from '../notification-toast/notification-toast.component';
+
 @Component({
   selector: 'app-layout',
   standalone: true,
   imports: [
     RouterLink,
     RouterLinkActive,
-    RouterOutlet
+    RouterOutlet,
+    NotificacionToastComponent
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.css'

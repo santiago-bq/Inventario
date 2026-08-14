@@ -5,6 +5,7 @@ import { utils, writeFileXLSX } from 'xlsx';
 
 import { ProductoService } from '../../services/producto.service';
 import { Producto, PageProducto } from '../../models/producto.model';
+import { NotificacionService } from '../../services/notificacion.service';
 
 @Component({
   selector: 'app-exportar',
@@ -25,6 +26,7 @@ export class Exportar implements OnInit {
 
   constructor(
     private productoService: ProductoService,
+    private notificacion: NotificacionService,
     private cdRef: ChangeDetectorRef
   ) {}
 
@@ -59,11 +61,11 @@ export class Exportar implements OnInit {
 
         },
 
-        error: (error) => {
+        error: () => {
 
-          console.error(
-            'ERROR AL CARGAR CATEGORÍAS:',
-            error
+          this.notificacion.error(
+            'Error de conexión',
+            'No se pudieron cargar las categorías disponibles.'
           );
 
         }
@@ -147,8 +149,9 @@ export class Exportar implements OnInit {
             productosExportar.length === 0
           ) {
 
-            alert(
-              'No hay productos para exportar.'
+            this.notificacion.advertencia(
+              'Sin datos para exportar',
+              'No hay productos que coincidan con las categorías seleccionadas.'
             );
 
             return;
@@ -185,7 +188,9 @@ export class Exportar implements OnInit {
             }));
 
           const hoja =
-            utils.json_to_sheet(datosExcel);
+            utils.json_to_sheet(
+              datosExcel
+            );
 
           const libro =
             utils.book_new();
@@ -201,13 +206,18 @@ export class Exportar implements OnInit {
             'inventario.xlsx'
           );
 
+          this.notificacion.exito(
+            'Exportación completada',
+            `Se exportaron ${productosExportar.length} productos correctamente.`
+          );
+
         },
 
-        error: (error) => {
+        error: () => {
 
-          console.error(
-            'ERROR AL EXPORTAR:',
-            error
+          this.notificacion.error(
+            'Error al exportar',
+            'No se pudo conectar con el servidor para obtener los datos.'
           );
 
         }
